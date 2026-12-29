@@ -1,3 +1,5 @@
+**中文** · [English](README.md)
+
 ## 最完善的 iOS Shadowrocket规则
 
 ### 试更新公告

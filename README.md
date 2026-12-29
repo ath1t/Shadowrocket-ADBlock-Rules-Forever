@@ -1,6 +1,6 @@
 # Shadowrocket ADBlock Rules Forever
 
-[中文说明](readme.md) · **English**
+[中文说明](README.zh.md) · **English**
 
 A comprehensive set of routing and ad-blocking rules for [Shadowrocket](https://liguangming.com/Shadowrocket) on iOS.
 
@@ -45,7 +45,7 @@ This project continues the work of [h2y/Shadowrocket-ADBlock-Rules](https://gith
 ## How to use
 
 1. In Shadowrocket, open **Config**, tap **+** in the top-right, paste a rule URL below, and tap **Download**.
-   (Or scan the QR code in the [Chinese README](readme.md) with Safari/Shadowrocket.)
+   (Or scan the QR code in the [Chinese README](README.zh.md) with Safari/Shadowrocket.)
 2. Select the downloaded config.
 3. Disconnect and reconnect Shadowrocket once so the new rules take effect.
 
@@ -139,4 +139,4 @@ Route `podcasts.apple.com`, `bookkeeper.itunes.apple.com`, `play.itunes.apple.co
 - The maintainers of the lazy configs, and [@hfdem](https://github.com/hfdem)
 - [gfwlist](https://github.com/gfwlist/gfwlist) · [GreatFire Analyzer](https://github.com/Loyalsoldier/cn-blocked-domain) · [Chengfeng ad rules](https://github.com/xinggsf/Adblock-Plus-Rule) · [EasyList China](https://adblockplus.org/) · [Peter Lowe's list](https://pgl.yoyo.org/) · [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) · [LOWERTOP/Shadowrocket](https://github.com/LOWERTOP/Shadowrocket)
 
-See the [Chinese README](readme.md) for QR codes and the full original documentation. License: see [LICENSE](LICENSE).
+See the [Chinese README](README.zh.md) for QR codes and the full original documentation. License: see [LICENSE](LICENSE).
