@@ -38,7 +38,7 @@ This project continues the work of [h2y/Shadowrocket-ADBlock-Rules](https://gith
 | [Ad blocking only](#ad-blocking-only) | — | — |
 | [Lazy config](#lazy-config) | Overseas sites | China sites |
 | [Lazy config with proxy groups](#lazy-config-with-proxy-groups) | Overseas sites | China sites |
-| [Myanmar split](#myanmar-split) | Firewall-blocked & overseas sites | Myanmar sites & services |
+| [Myanmar split](#myanmar-split) | Firewall-blocked sites only | Everything else (incl. Myanmar sites & services) |
 
 **Which one should I pick?** The blocklist and allowlist variants are the most common. They differ in how *unknown* sites are handled: blocklist defaults to direct, allowlist defaults to proxy. If unsure, download both and switch as needed.
 
@@ -112,7 +112,7 @@ Same as the lazy config, plus proxy groups (configure under ⓘ → Proxy Groups
 `https://johnshall.github.io/Shadowrocket-ADBlock-Rules-Forever/lazy_group.conf`
 
 ### Myanmar split
-For users in Myanmar: sites blocked by Myanmar's firewall — Facebook / Messenger / Instagram / WhatsApp / X / Signal, Wikipedia, independent media (Myanmar Now, Mizzima, The Irrawaddy, DVB, Frontier Myanmar, RFA, VOA, BBC Burmese, …) and VPN/circumvention sites — are forced through the proxy by explicit rules placed before the direct rules, so they can never fall through to `GEOIP,MM` direct. Myanmar sites and services go direct — all `.mm` domains (MPT / ATOM / U9 / Mytel, shop.com.mm, `.gov.mm`, …), Myanmar banks & wallets on foreign domains (KBZPay, WavePay, AYA Pay, …), and anything hosted on a Myanmar IP (`GEOIP,MM`). Everything else uses the proxy. No ad filtering in this variant. Hand-maintained in this fork, so it is served from the fork instead of the upstream Pages site:
+For users in Myanmar: sites blocked by Myanmar's firewall — Facebook / Messenger / Instagram / WhatsApp / X / Signal, Wikipedia, independent media (Myanmar Now, Mizzima, The Irrawaddy, DVB, Frontier Myanmar, RFA, VOA, BBC Burmese, …) and VPN/circumvention sites — are forced through the proxy by explicit rules placed before the direct rules, so they can never fall through to `GEOIP,MM` direct. Everything else goes direct (`FINAL,DIRECT`) — including Myanmar sites and services: all `.mm` domains (MPT / ATOM / U9 / Mytel, shop.com.mm, `.gov.mm`, …), Myanmar banks & wallets on foreign domains (KBZPay, WavePay, AYA Pay, …), and anything hosted on a Myanmar IP (`GEOIP,MM`). Only the firewall-blocked sites above use the proxy. No ad filtering in this variant. Hand-maintained in this fork, so it is served from the fork instead of the upstream Pages site:
 `https://raw.githubusercontent.com/ath1t/Shadowrocket-ADBlock-Rules-Forever/release/sr_myanmar.conf`
 
 ## FAQ
