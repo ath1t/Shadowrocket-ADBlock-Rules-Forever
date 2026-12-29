@@ -10,7 +10,7 @@ This project continues the work of [h2y/Shadowrocket-ADBlock-Rules](https://gith
 
 > **For users in Myanmar:** start with the [Myanmar split](#myanmar-split) config below. It sends only firewall-blocked sites — Facebook, Messenger, Instagram, WhatsApp, X, Signal, Wikipedia, independent media and VPN sites — through your proxy, while everything else goes direct, including `.mm` sites, Myanmar banks/wallets and local services. That keeps local apps working normally and proxy traffic low. Download `https://raw.githubusercontent.com/ath1t/Shadowrocket-ADBlock-Rules-Forever/release/sr_myanmar.conf` in Shadowrocket (**Config → + → Download**), select it, and set Global Routing to **Config**. You still need your own proxy node/subscription — this config only decides routing.
 >
-> မြန်မာအသုံးပြုသူများအတွက် — ပိတ်ဆို့ထားတဲ့ site တွေကိုပဲ proxy ကနေသွားပြီး ကျန်တာအားလုံး direct သွားပါမယ်။
+> မြန်မာအသုံးပြုသူများအတွက် — ပိတ်ဆို့ထားတဲ့ site တွေကိုပဲ proxy ကနေသွားပြီး ကျန်တာအားလုံး direct သွားအောင်လုပ်ထားပါတယ်။
 
 ## Features
 
