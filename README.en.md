@@ -38,6 +38,7 @@ This project continues the work of [h2y/Shadowrocket-ADBlock-Rules](https://gith
 | [Ad blocking only](#ad-blocking-only) | — | — |
 | [Lazy config](#lazy-config) | Overseas sites | China sites |
 | [Lazy config with proxy groups](#lazy-config-with-proxy-groups) | Overseas sites | China sites |
+| [Myanmar split](#myanmar-split) | Overseas sites | Myanmar sites & services |
 
 **Which one should I pick?** The blocklist and allowlist variants are the most common. They differ in how *unknown* sites are handled: blocklist defaults to direct, allowlist defaults to proxy. If unsure, download both and switch as needed.
 
@@ -109,6 +110,10 @@ Ready to use out of the box: clean config, broad coverage, per-app routing for c
 ### Lazy config with proxy groups
 Same as the lazy config, plus proxy groups (configure under ⓘ → Proxy Groups), including automatic lowest-latency node selection and flexible streaming-service routing.
 `https://johnshall.github.io/Shadowrocket-ADBlock-Rules-Forever/lazy_group.conf`
+
+### Myanmar split
+For users in Myanmar: Myanmar sites and services go direct — all `.mm` domains (MPT / ATOM / U9 / Mytel, shop.com.mm, `.gov.mm`, …), Myanmar banks & wallets on foreign domains (KBZPay, WavePay, AYA Pay, …), and anything hosted on a Myanmar IP (`GEOIP,MM`). Everything else uses the proxy. No ad filtering in this variant. Hand-maintained in this fork, so it is served from the fork instead of the upstream Pages site:
+`https://raw.githubusercontent.com/ath1t/Shadowrocket-ADBlock-Rules-Forever/release/sr_myanmar.conf`
 
 ## FAQ
 
