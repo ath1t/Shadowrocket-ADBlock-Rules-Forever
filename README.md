@@ -8,6 +8,10 @@ A comprehensive set of routing and ad-blocking rules for [Shadowrocket](https://
 
 This project continues the work of [h2y/Shadowrocket-ADBlock-Rules](https://github.com/h2y/Shadowrocket-ADBlock-Rules) after the original author stopped maintaining it. Rules are regenerated and published daily at **08:00 Beijing time (UTC+8)**.
 
+> **For users in Myanmar:** start with the [Myanmar split](#myanmar-split) config below. It sends only firewall-blocked sites — Facebook, Messenger, Instagram, WhatsApp, X, Signal, Wikipedia, independent media and VPN sites — through your proxy, while everything else goes direct, including `.mm` sites, Myanmar banks/wallets and local services. That keeps local apps working normally and proxy traffic low. Download `https://raw.githubusercontent.com/ath1t/Shadowrocket-ADBlock-Rules-Forever/release/sr_myanmar.conf` in Shadowrocket (**Config → + → Download**), select it, and set Global Routing to **Config**. You still need your own proxy node/subscription — this config only decides routing.
+>
+> မြန်မာအသုံးပြုသူများအတွက် — ပိတ်ဆို့ထားတဲ့ site တွေကိုပဲ proxy ကနေသွားပြီး ကျန်တာအားလုံး direct သွားပါမယ်။
+
 ## Features
 
 - Blocklist automatically converted from the latest [GFWList](https://github.com/gfwlist/gfwlist)
