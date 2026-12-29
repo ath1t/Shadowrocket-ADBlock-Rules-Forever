@@ -8,7 +8,7 @@ A comprehensive set of routing and ad-blocking rules for [Shadowrocket](https://
 
 This project continues the work of [h2y/Shadowrocket-ADBlock-Rules](https://github.com/h2y/Shadowrocket-ADBlock-Rules) after the original author stopped maintaining it. Rules are regenerated and published daily at **08:00 Beijing time (UTC+8)**.
 
-> **For users in Myanmar:** start with the [Myanmar split](#myanmar-split) config below. It sends firewall-blocked sites, all major AI services (ChatGPT, Claude, Gemini, Perplexity, Grok, DeepSeek, …), Meta and Google (incl. YouTube) through your proxy, while everything else goes direct, including `.mm` sites, Myanmar banks/wallets and local services. That keeps local apps working normally and proxy traffic low. Download `https://raw.githubusercontent.com/ath1t/Shadowrocket-ADBlock-Rules-Forever/release/sr_myanmar.conf` in Shadowrocket (**Config → + → Download**), select it, and set Global Routing to **Config**. You still need your own proxy node/subscription — this config only decides routing.
+> **For users in Myanmar:** start with the [Myanmar split](#myanmar-split) config below. It sends firewall-blocked sites, all major AI services (ChatGPT, Claude, Gemini, Perplexity, Grok, DeepSeek, …), Muse / Meta AI (muse.ai), Meta and Google (incl. YouTube) through your proxy, while everything else goes direct, including `.mm` sites, Myanmar banks/wallets and local services. That keeps local apps working normally and proxy traffic low. Download `https://raw.githubusercontent.com/ath1t/Shadowrocket-ADBlock-Rules-Forever/release/sr_myanmar.conf` in Shadowrocket (**Config → + → Download**), select it, and set Global Routing to **Config**. You still need your own proxy node/subscription — this config only decides routing.
 >
 > မြန်မာ user တွေအတွက် — ပိတ်ဆို့ထားတဲ့ site တွေကိုပဲ proxy ကနေသွားပြီး ကျန်တာအားလုံး direct သွားအောင်လုပ်ထားပါတယ်။
 
@@ -42,7 +42,7 @@ This project continues the work of [h2y/Shadowrocket-ADBlock-Rules](https://gith
 | [Ad blocking only](#ad-blocking-only) | — | — |
 | [Lazy config](#lazy-config) | Overseas sites | China sites |
 | [Lazy config with proxy groups](#lazy-config-with-proxy-groups) | Overseas sites | China sites |
-| [Myanmar split](#myanmar-split) | Firewall-blocked + AI + Meta + Google | Everything else (incl. Myanmar sites & services) |
+| [Myanmar split](#myanmar-split) | Firewall-blocked + AI + Muse/Meta + Google | Everything else (incl. Myanmar sites & services) |
 
 **Which one should I pick?** The blocklist and allowlist variants are the most common. They differ in how *unknown* sites are handled: blocklist defaults to direct, allowlist defaults to proxy. If unsure, download both and switch as needed.
 
@@ -116,7 +116,7 @@ Same as the lazy config, plus proxy groups (configure under ⓘ → Proxy Groups
 `https://johnshall.github.io/Shadowrocket-ADBlock-Rules-Forever/lazy_group.conf`
 
 ### Myanmar split
-For users in Myanmar: sites blocked by Myanmar's firewall — Facebook / Messenger / Instagram / WhatsApp / X / Signal, Wikipedia, independent media (Myanmar Now, Mizzima, The Irrawaddy, DVB, Frontier Myanmar, RFA, VOA, BBC Burmese, …) and VPN/circumvention sites — plus all major AI services (OpenAI/ChatGPT, Anthropic/Claude, Gemini, Perplexity, Grok, DeepSeek, Qwen, Kimi, Mistral, Hugging Face, Cursor, …), Meta and Google (incl. YouTube, Gmail, Google APIs) are forced through the proxy by explicit rules placed before the direct rules, so they can never fall through to `GEOIP,MM` direct. Everything else goes direct (`FINAL,DIRECT`) — including Myanmar sites and services: all `.mm` domains (MPT / ATOM / U9 / Mytel, shop.com.mm, `.gov.mm`, …), Myanmar banks & wallets on foreign domains (KBZPay, WavePay, AYA Pay, …), and anything hosted on a Myanmar IP (`GEOIP,MM`). Only the sites above use the proxy. No ad filtering in this variant. Hand-maintained in this fork, so it is served from the fork instead of the upstream Pages site:
+For users in Myanmar: sites blocked by Myanmar's firewall — Facebook / Messenger / Instagram / WhatsApp / X / Signal, Wikipedia, independent media (Myanmar Now, Mizzima, The Irrawaddy, DVB, Frontier Myanmar, RFA, VOA, BBC Burmese, …) and VPN/circumvention sites — plus all major AI services (OpenAI/ChatGPT, Anthropic/Claude, Gemini, Perplexity, Grok, DeepSeek, Qwen, Kimi, Mistral, Hugging Face, Cursor, …), Muse / Meta AI (muse.ai + related agent/hatch domains), Meta and Google (incl. YouTube, Gmail, Google APIs) are forced through the proxy by explicit rules placed before the direct rules, so they can never fall through to `GEOIP,MM` direct. Everything else goes direct (`FINAL,DIRECT`) — including Myanmar sites and services: all `.mm` domains (MPT / ATOM / U9 / Mytel, shop.com.mm, `.gov.mm`, …), Myanmar banks & wallets on foreign domains (KBZPay, WavePay, AYA Pay, …), and anything hosted on a Myanmar IP (`GEOIP,MM`). Only the sites above use the proxy. No ad filtering in this variant. Hand-maintained in this fork, so it is served from the fork instead of the upstream Pages site:
 `https://raw.githubusercontent.com/ath1t/Shadowrocket-ADBlock-Rules-Forever/release/sr_myanmar.conf`
 
 ## FAQ
