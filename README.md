@@ -121,6 +121,35 @@ For users in Myanmar: sites blocked by Myanmar's firewall — Facebook / Messeng
 
 The config also references a remote rule-set (`sr_myanmar_rules.list`, same PROXY rules, refreshed automatically by Shadowrocket via `RULE-SET`) and a daily 09:00 update-check script (`sr_myanmar_update_check.js`, notifies only when the rule-set version changes). The inline rules in the `.conf` remain as an offline/first-run fallback.
 
+#### Hiddify / sing-box
+
+The same PROXY rules are also published as a sing-box source-format rule-set (`sr_myanmar_singbox.json`: 227 `domain_suffix` + 8 Telegram `ip_cidr` ranges):
+`https://raw.githubusercontent.com/ath1t/Shadowrocket-ADBlock-Rules-Forever/release/sr_myanmar_singbox.json`
+
+In **Hiddify**: **Settings → Routing → + (Add rule)**, name it e.g. `Myanmar proxy`, set **Outbound if match** to **Proxy**, paste the raw URL above into **URLset**, and save. To match the Shadowrocket behaviour (only listed sites use the proxy, everything else direct), also set **Other traffic** to **Direct** where your Hiddify version offers it; otherwise unmatched traffic follows the app default. You still need your own proxy node/subscription — this rule-set only decides routing.
+
+In a **sing-box** config, reference it as a remote rule-set and route it to your proxy outbound:
+
+```json
+{
+  "route": {
+    "rule_set": [
+      {
+        "type": "remote",
+        "tag": "myanmar-proxy",
+        "format": "source",
+        "url": "https://raw.githubusercontent.com/ath1t/Shadowrocket-ADBlock-Rules-Forever/release/sr_myanmar_singbox.json",
+        "update_interval": "1d"
+      }
+    ],
+    "rules": [
+      { "rule_set": "myanmar-proxy", "outbound": "proxy" }
+    ],
+    "final": "direct"
+  }
+}
+```
+
 ## FAQ
 
 **Will thousands of rules slow me down?**
