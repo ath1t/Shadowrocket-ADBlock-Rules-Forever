@@ -123,12 +123,31 @@ The config also references a remote rule-set (`sr_myanmar_rules.list`, same PROX
 
 #### Hiddify / sing-box
 
-The same PROXY rules are also published as a sing-box source-format rule-set (`sr_myanmar_singbox.json`: 227 `domain_suffix` + 8 Telegram `ip_cidr` ranges):
-`https://raw.githubusercontent.com/ath1t/Shadowrocket-ADBlock-Rules-Forever/release/sr_myanmar_singbox.json`
+The same PROXY rules are published as sing-box rule-sets, **split in two** (Hiddify treats them differently: a `geoip-` set is kept out of DNS rules, a mixed domain+IP set is not):
 
-In **Hiddify**: **Settings → Routing → + (Add rule)**, name it e.g. `Myanmar proxy`, set **Outbound if match** to **Proxy**, paste the raw URL above into **URLset**, and save. To match the Shadowrocket behaviour (only listed sites use the proxy, everything else direct), also set **Other traffic** to **Direct** where your Hiddify version offers it; otherwise unmatched traffic follows the app default. You still need your own proxy node/subscription — this rule-set only decides routing.
+- `geosite-myanmar-proxy.json` — 227 `domain_suffix` rules
+- `geoip-myanmar-proxy.json` — 8 Telegram `ip_cidr` ranges
+- `sr_myanmar_singbox.json` — both combined, for plain sing-box configs
 
-In a **sing-box** config, reference it as a remote rule-set and route it to your proxy outbound:
+In **Hiddify**: connect the proxy first (Hiddify downloads URLset files *through* the proxy — if the download fails, the whole rule silently does nothing), then **Settings → Routing → + (Add rule)**, name it `Myanmar proxy`, set **Outbound if match** to **Proxy**, and paste **both** raw URLs into **URLset** (one per line):
+
+```
+https://raw.githubusercontent.com/ath1t/Shadowrocket-ADBlock-Rules-Forever/release/geosite-myanmar-proxy.json
+https://raw.githubusercontent.com/ath1t/Shadowrocket-ADBlock-Rules-Forever/release/geoip-myanmar-proxy.json
+```
+
+If `raw.githubusercontent.com` is unreachable on your network, use the jsDelivr mirrors instead (same files):
+
+```
+https://cdn.jsdelivr.net/gh/ath1t/Shadowrocket-ADBlock-Rules-Forever@release/geosite-myanmar-proxy.json
+https://cdn.jsdelivr.net/gh/ath1t/Shadowrocket-ADBlock-Rules-Forever@release/geoip-myanmar-proxy.json
+```
+
+Keep this rule **above** any broader direct/block rule (first match wins), set **Region** to **Other** (a set region adds its own direct rules that can override yours), and to match the Shadowrocket behaviour (only listed sites use the proxy, everything else direct) set **Other traffic / default outbound** to **Direct** where your Hiddify version offers it — otherwise unmatched traffic follows the app default (proxy). Disconnect and reconnect after saving. You still need your own proxy node/subscription — this rule-set only decides routing.
+
+Some Hiddify versions only accept the compiled binary form in URLset. Build it with `./build_hiddify_srs.sh` (needs `sing-box`) to get `geosite-myanmar-proxy.srs` / `geoip-myanmar-proxy.srs`, host the `.srs` files, and use those URLs in URLset instead.
+
+In a **sing-box** config, reference the combined set as a remote rule-set and route it to your proxy outbound:
 
 ```json
 {
