@@ -1,5 +1,5 @@
 // Myanmar split - daily update check (Shadowrocket cron script)
-// Version: 2026-12-30.1
+// Version: 2026-12-30.2
 // Fetches the remote PROXY rule-set, compares its Version stamp with the
 // last seen one, and notifies only when it changes. Routing itself is
 // updated automatically by the RULE-SET line in sr_myanmar.conf - this
